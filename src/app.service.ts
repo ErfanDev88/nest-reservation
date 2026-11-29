@@ -8,7 +8,6 @@ export class AppService {
       id: 1,
       username: 'ErfanRezaie',
     },
-    { id: 2, username: 'Rza' },
   ];
 
   getUsers() {
@@ -18,5 +17,10 @@ export class AppService {
   getUserById(id: number) {
     const user = this.users.find((u) => u.id === id);
     return user;
+  }
+
+  addUser(data: User): User[]{
+    this.users.push(data)
+    return this.users
   }
 }

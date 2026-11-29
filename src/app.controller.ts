@@ -1,5 +1,13 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+} from '@nestjs/common';
 import { AppService } from './app.service.js';
+import { type User } from './interface/user.interface.js';
 
 @Controller('app')
 export class AppController {
@@ -13,5 +21,10 @@ export class AppController {
   @Get('/:id')
   getUserById(@Param('id', ParseIntPipe) id: number) {
     return this.appService.getUserById(id);
+  }
+
+  @Post('/')
+  addUser(@Body() data: User):User[] {
+    return this.appService.addUser(data)
   }
 }
