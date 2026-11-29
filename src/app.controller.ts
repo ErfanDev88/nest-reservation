@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseIntPipe,
@@ -32,5 +33,10 @@ export class AppController {
   @Put("/:id")
   updateUser(@Body() data: User, @Param("id", ParseIntPipe) id: number){
     return this.appService.updateUser(data, id)
+  }
+
+  @Delete("/:id")
+  deleteUser(@Param("id", ParseIntPipe) id:number){
+    return this.appService.deleteUser(id);
   }
 }
