@@ -19,8 +19,22 @@ export class AppService {
     return user;
   }
 
-  addUser(data: User): User[]{
-    this.users.push(data)
-    return this.users
+  addUser(data: User): User[] {
+    this.users.push(data);
+    return this.users;
+  }
+
+  updateUser(data: User, id: number) {
+    const selectedUser = this.users.find((u) => u.id === id);
+    if (!selectedUser) return 'User not found!!';
+    if (data.username) selectedUser.username = data.username;
+    if (data.firstname) selectedUser.firstname = data.firstname;
+    if (data.lastname) selectedUser.lastname = data.lastname;
+    if (data.age) selectedUser.age = data.age;
+    console.log(data)
+    
+    this.users = this.users.filter((u) => u.id != id);
+    this.users.push(selectedUser);
+    return this.users;
   }
 }
