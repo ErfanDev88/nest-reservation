@@ -2,9 +2,6 @@ import { IsEmpty, IsNotEmpty, IsNumber, IsOptional, IsString} from 'class-valida
 
 export class createUserDto {
   @IsNotEmpty()
-  @IsNumber()
-  id: number;
-  @IsNotEmpty()
   @IsString()
   username: string;
   @IsOptional()
