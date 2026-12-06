@@ -1,21 +1,14 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-import { User, UserSchema } from './schemas/user.schema.js';
+import { Reservation, ReserveSchema } from './schemas/reservation.schema.js';
+import config from 'config';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal:true
-    }),  
-    MongooseModule.forRoot(
-        process.env.MONGODB_URI!
-    ),
-    MongooseModule.forFeature([
-      {name:User.name, schema:UserSchema}
-    ])
+    MongooseModule.forRoot(config.get('MONGODB_URI')),
+    MongooseModule.forFeature([{ name: Reservation.name, schema: ReserveSchema }]),
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -9,34 +9,34 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { AppService } from './app.service.js';
-import { createUserDto, updateUserDto } from './dto/user.dto.js';
+import { createReserveDto, updateReserveDto } from './dto/reservation.dto.js';
 
 @Controller('app')
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get('/')
-  getUsers() {
-    return this.appService.getUsers();
+  async getReservation() {
+    return this.appService.getReservation();
   }
 
   @Get('/:id')
-  getUserById(@Param('id') id: string) {
-    return this.appService.getUserById(id);
+  async getReserveById(@Param('id') id: string) {
+    return this.appService.getReserveById(id);
   }
 
   @Post('/')
-  addUser(@Body(new ValidationPipe()) data: createUserDto) {
-    return this.appService.addUser(data)
+  async createReservation(@Body(new ValidationPipe()) data: createReserveDto) {
+    return this.appService.createReservation(data)
   }
 
   @Put("/:id")
-  updateUser(@Body(new ValidationPipe()) data: updateUserDto, @Param("id") id: string){
-    return this.appService.updateUser(data, id)
+  async updateReservation(@Body(new ValidationPipe()) data: updateReserveDto, @Param("id") id: string){
+    return this.appService.updateReservation(data, id)
   }
 
   @Delete("/:id")
-  deleteUser(@Param("id") id:string){
-    return this.appService.deleteUser(id);
+  async deleteReserve(@Param("id") id: string){
+    return this.appService.deleteReserve(id);
   }
 }
